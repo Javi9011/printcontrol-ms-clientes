@@ -27,17 +27,11 @@ class Cliente(models.Model):
     nombre = models.CharField(max_length=200)
 
     rfc = models.CharField(
-        max_length=13,
-        unique=True,
-        blank=True,
-        null=True,
-        validators=[
-            RegexValidator(
-                regex=r'^[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}$',
-                message='RFC inválido. Formato esperado: XAXX010101000'
-            )
-        ]
-    )
+    max_length=20,
+    unique=True,
+    blank=True,
+    null=True,
+)
 
     razon_social = models.CharField(max_length=200, blank=True)
 
