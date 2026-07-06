@@ -31,7 +31,7 @@ class Cliente(models.Model):
     unique=True,
     blank=True,
     null=True,
-)
+    )
 
     razon_social = models.CharField(max_length=200, blank=True)
 
