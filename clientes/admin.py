@@ -9,9 +9,9 @@ class ContactoInline(admin.TabularInline):
 
 @admin.register(Cliente)
 class ClienteAdmin(admin.ModelAdmin):
-    list_display = ['nombre', 'rfc', 'tipo_persona', 'estado_cuenta', 'contacto_email', 'ciudad', 'creado_en']
+    list_display = ['nombre', 'nit', 'tipo_persona', 'estado_cuenta', 'contacto_email', 'ciudad', 'creado_en']
     list_filter = ['tipo_persona', 'estado_cuenta', 'pais']
-    search_fields = ['nombre', 'rfc', 'razon_social', 'contacto_email']
+    search_fields = ['nombre', 'nit', 'razon_social', 'contacto_email']
     inlines = [ContactoInline]
     readonly_fields = ['creado_en', 'actualizado_en']
 
