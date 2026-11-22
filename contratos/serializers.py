@@ -21,7 +21,7 @@ class ArrendamientoSerializer(serializers.ModelSerializer):
 
 class ContratoListSerializer(serializers.ModelSerializer):
     cliente_nombre = serializers.CharField(source='cliente.nombre', read_only=True)
-    cliente_rfc = serializers.CharField(source='cliente.rfc', read_only=True)
+    cliente_nit = serializers.CharField(source='cliente.nit', read_only=True)
     estado_display = serializers.CharField(source='get_estado_display', read_only=True)
     periodo_facturacion_display = serializers.CharField(source='get_periodo_facturacion_display', read_only=True)
     esta_vigente = serializers.ReadOnlyField()
@@ -32,7 +32,7 @@ class ContratoListSerializer(serializers.ModelSerializer):
         model = Contrato
         fields = [
             'id', 'numero_contrato',
-            'cliente', 'cliente_nombre', 'cliente_rfc',
+            'cliente', 'cliente_nombre', 'cliente_nit',
             'fecha_inicio', 'fecha_fin',
             'estado', 'estado_display', 'esta_vigente',
             'periodo_facturacion', 'periodo_facturacion_display',

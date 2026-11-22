@@ -19,7 +19,7 @@ class ClienteListSerializer(serializers.ModelSerializer):
         model = Cliente
         fields = [
             'id', 'tipo_persona', 'tipo_persona_display',
-            'nombre', 'rfc', 'razon_social',
+            'nombre', 'nit', 'razon_social',
             'contacto_nombre', 'contacto_email', 'contacto_telefono',
             'calle', 'ciudad', 'estado', 'codigo_postal', 'pais',
             'estado_cuenta', 'estado_cuenta_display',
@@ -35,7 +35,7 @@ class ClienteWriteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Cliente
         fields = [
-            'tipo_persona', 'nombre', 'rfc', 'razon_social',
+            'tipo_persona', 'nombre', 'nit', 'razon_social',
             'contacto_nombre', 'contacto_email', 'contacto_telefono',
             'calle', 'ciudad', 'estado', 'codigo_postal', 'pais',
             'estado_cuenta', 'notas', 'contactos',

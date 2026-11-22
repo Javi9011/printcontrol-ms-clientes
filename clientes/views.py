@@ -19,7 +19,7 @@ class ClienteViewSet(viewsets.ModelViewSet):
     queryset = Cliente.objects.prefetch_related('contactos', 'contratos').all()
     filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     filterset_fields = ['tipo_persona', 'estado_cuenta']
-    search_fields = ['nombre', 'rfc', 'razon_social', 'contacto_email', 'ciudad']
+    search_fields = ['nombre', 'nit', 'razon_social', 'contacto_email', 'ciudad']
     ordering_fields = ['nombre', 'creado_en']
     ordering = ['nombre']
     permission_classes = [AllowAny]
