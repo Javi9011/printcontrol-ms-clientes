@@ -3,7 +3,7 @@ from django.utils import timezone
 from rest_framework import viewsets, filters, status
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from django_filters.rest_framework import DjangoFilterBackend
 from drf_spectacular.utils import extend_schema_view, extend_schema
 
@@ -95,6 +95,13 @@ class ArrendamientoViewSet(viewsets.ModelViewSet):
     filterset_fields = ['contrato', 'estado', 'equipo_id']
     search_fields = ['equipo_nombre', 'equipo_serial', 'contrato__numero_contrato']
     permission_classes = [AllowAny]
+    def get_permissions(self):
+        if self.action == 'create':
+            permission_classes = [IsAuthenticated]
+        else:
+            permission_classes = [AllowAny]
+
+        return [permission() for permission in permission_classes]
 
     @extend_schema(summary='Buscar arrendamiento por equipo ID (ms-equipos)')
     @action(detail=False, methods=['get'], url_path='por-equipo/(?P<equipo_id>[^/.]+)')
