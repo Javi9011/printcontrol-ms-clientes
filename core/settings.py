@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 import dj_database_url
+from datetime import timedelta
 
 load_dotenv()
 
@@ -175,9 +176,10 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # DRF (🔥 FIX IMPORTANTE PARA TU ERROR 403)
 # ─────────────────────────────────────────────
 
+
 REST_FRAMEWORK = {
-    # 🔥 FIX: permitir POST desde Swagger / curl sin login
     'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTStatelessUserAuthentication',
         'rest_framework.authentication.BasicAuthentication',
     ],
 
@@ -195,6 +197,19 @@ REST_FRAMEWORK = {
     'PAGE_SIZE': 20,
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
 }
+
+
+SIMPLE_JWT = {
+    'ALGORITHM': 'RS256',
+
+    'VERIFYING_KEY': (
+        BASE_DIR / 'jwt_public.pem'
+    ).read_text(),
+
+    'AUTH_HEADER_TYPES': ('Bearer',),
+    'LEEWAY': 10,
+}
+
 
 
 # ─────────────────────────────────────────────
